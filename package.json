@@ -11,6 +11,7 @@
     "ingest": "tsx src/scripts/ingest.ts",
     "search": "tsx src/scripts/search.ts",
     "match": "tsx src/scripts/match.ts",
+    "seed": "tsx src/scripts/seed.ts",
     "eval": "tsx src/eval/run.ts",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
