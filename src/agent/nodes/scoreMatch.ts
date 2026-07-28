@@ -32,7 +32,13 @@ export async function scoreMatchNode(state: MatchState): Promise<Partial<MatchSt
           "Tu compares les exigences d'une offre d'emploi au profil d'un candidat. " +
           "Note chaque critere de 0 a 100 en te basant UNIQUEMENT sur les faits fournis. " +
           "Ne jamais surevaluer par optimisme : si une info manque, note bas et dis-le " +
-          "dans le raisonnement plutot que de supposer un match favorable.",
+          "dans le raisonnement plutot que de supposer un match favorable. " +
+          "Si l'offre ne mentionne aucune stack technique (poste de pilotage, gestion " +
+          "de projet, coordination...), le critere 'seniority' doit refleter l'adequation " +
+          "globale du profil au METIER demande (experiences pertinentes, methodologies " +
+          "citees comme Agile/SAFe, secteur) et pas seulement l'anciennete : une " +
+          "experience concrete et directement liee au poste vaut une note haute meme " +
+          "sans stack technique a comparer.",
       },
       {
         role: "user",
@@ -78,7 +84,16 @@ export async function scoreMatchNode(state: MatchState): Promise<Partial<MatchSt
   // Ponderation simple et explicite : stack compte double (c'est le critere
   // le plus discriminant pour un poste dev), seniority et location comptent
   // simple. Assume et documente plutot qu'une moyenne muette.
-  const score = Math.round((breakdown.stack * 2 + breakdown.seniority + breakdown.location) / 4);
+  //
+  // Exception : si l'offre n'a aucune stack technique extraite (ex. poste
+  // pilotage/gestion de projet), noter "stack" bas est correct mais le
+  // ponderer x2 ecrase artificiellement des criteres seniority/location
+  // pourtant pertinents. Dans ce cas on retire stack de la formule plutot
+  // que de le laisser dominer un score sur un critere hors-sujet.
+  const hasStack = (state.requirements?.stack.length ?? 0) > 0;
+  const score = hasStack
+    ? Math.round((breakdown.stack * 2 + breakdown.seniority + breakdown.location) / 4)
+    : Math.round((breakdown.seniority + breakdown.location) / 2);
 
   const log: AgentLogEntry[] = [
     { node: NODE, startedAt, durationMs: Date.now() - start, status: "ok" },
