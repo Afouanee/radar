@@ -74,15 +74,32 @@ une recherche d'emploi/stage active tourne de toute façon jusqu'en septembre
 
 ## Statut
 
-Backend fonctionnel depuis le 2026-07-28 : ingestion + embeddings pgvector,
-agent LangGraph (extraction → scoring → accroche), eval set avec
-LLM-as-judge, API Express avec vues d'observabilité (`/dashboard/offers`,
-`/dashboard/agent-stats`). Lint + typecheck propres.
+Étapes 0 à 6 faites au 2026-07-28, validées en conditions réelles (vraie
+clé Mistral, vraie base Supabase) :
 
-Reste à faire : brancher une vraie clé API Mistral personnelle et lancer
-`npm run eval` pour valider en conditions réelles ; un dashboard visuel
-Next.js/Chart.js (terrain déjà maîtrisé, pas prioritaire) peut remplacer les
-endpoints JSON bruts plus tard. Voir `PLAN.md` étape 5 pour le détail.
+- Ingestion + embeddings pgvector, recherche par similarité cosinus
+- Agent LangGraph (extraction → scoring → accroche) avec retry localisé
+- Coût et latence instrumentés par appel LLM (`pricing.ts`, table
+  `llm_calls`), y compris hors graphe
+- Dataset d'éval à 18 offres + LLM-as-judge, résultats versionnés
+- Dashboard Next.js (`web/`) : offres triées par score avec statut
+  éditable, page observabilité avec coût cumulé et p95 par nœud
+- `db/schema.sql` versionné (le schéma n'existait que dans la base live)
+
+Mesuré : 18 offres ingérées, 80 appels LLM tracés, $0.0136 cumulés.
+Éval à 72 % (13/18), fidélité factuelle 5,00/5.
+
+Chantier restant, par ordre d'intérêt :
+
+1. **Calibration du scoring sur les offres de pilotage** — `eval-05` et
+   `eval-13` (profils type Enedis/SAFe) restent sous-notés. Le correctif
+   « pas de stack extraite → on retire le facteur ×2 » aide mais ne suffit
+   pas : le LLM note bas la séniorité quand il n'a pas de techno à comparer.
+2. **Sémantique d'erreur du graphe** — `scoreMatch` et `draftPitch` n'ont
+   pas de try/catch, donc une erreur y est invisible dans `agent_log`.
+   Changer ça touche au comportement fail-fast assumé : à décider, pas à
+   faire par réflexe.
+3. Fiche projet dans le portfolio une fois la calibration stabilisée.
 
 ## Règles de scope (pour ne pas dériver)
 
