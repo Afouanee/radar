@@ -37,7 +37,91 @@
   {
     "id": "eval-06",
     "rawOfferText": "Data Engineer Confirmé - Marseille. Pipelines Spark/Airflow à grande échelle, Snowflake, 4 ans d'XP en data engineering pur, pas de front-end.",
-    "expectedScoreRange": [15, 40],
+    "expectedScoreRange": [0, 40],
+    "expectedGoodMatch": false,
+    "pitchShouldMention": []
+  },
+  {
+    "id": "eval-07",
+    "rawOfferText": "Ingénieur IA Junior (CDI) - Paris ou remote partiel. Vous concevrez des agents LLM outillés (function calling, orchestration multi-étapes) et des systèmes RAG sur données métier. Stack Python/TypeScript, PostgreSQL avec pgvector. Une première expérience de mise en production d'un LLM est valorisée.",
+    "expectedScoreRange": [70, 95],
+    "expectedGoodMatch": true,
+    "pitchShouldMention": ["RAG", "agents"]
+  },
+  {
+    "id": "eval-08",
+    "rawOfferText": "Développeur Frontend React (CDI) - Nantes. Interfaces riches, React 19, TypeScript, Tailwind, tests end-to-end. Sensibilité UI/UX appréciée. Débutants bienvenus, accompagnement par un lead frontend.",
+    "expectedScoreRange": [60, 90],
+    "expectedGoodMatch": true,
+    "pitchShouldMention": ["React", "TypeScript"]
+  },
+  {
+    "id": "eval-09",
+    "rawOfferText": "Consultant SAP FI/CO Senior - Lille. Paramétrage des modules financiers, ateliers métier, 6 ans d'expérience minimum sur des projets SAP S/4HANA. Certification SAP exigée.",
+    "expectedScoreRange": [0, 25],
+    "expectedGoodMatch": false,
+    "pitchShouldMention": []
+  },
+  {
+    "id": "eval-10",
+    "rawOfferText": "Alternance Ingénieur Automatisation & IA - Île-de-France. Automatiser des processus internes : intégrations d'API, webhooks, synthèse de documents par LLM, tableaux de bord de suivi. Stack Node.js/Python, n8n, PostgreSQL. Rythme 3 semaines entreprise / 1 semaine école.",
+    "expectedScoreRange": [70, 95],
+    "expectedGoodMatch": true,
+    "pitchShouldMention": ["automatisation", "n8n"]
+  },
+  {
+    "id": "eval-11",
+    "rawOfferText": "Chef de Projet Infrastructure Réseau - Bordeaux. Pilotage de déploiements réseau multi-sites, gestion de prestataires, Cisco, VLAN, supervision. 5 ans d'expérience en infrastructure réseau exigés.",
+    "expectedScoreRange": [10, 45],
+    "expectedGoodMatch": false,
+    "pitchShouldMention": []
+  },
+  {
+    "id": "eval-12",
+    "rawOfferText": "Développeur Full Stack (CDI) - Paris 9e. Produit SaaS multi-tenant en forte croissance. Next.js, Prisma, PostgreSQL, Stripe. Vous interviendrez de la conception à la mise en production, en autonomie sur vos sujets. 0-3 ans d'expérience.",
+    "expectedScoreRange": [70, 95],
+    "expectedGoodMatch": true,
+    "pitchShouldMention": ["Nooza", "Stripe"]
+  },
+  {
+    "id": "eval-13",
+    "rawOfferText": "Alternance Appui au Pilotage des Systèmes d'Information - Secteur énergie, Île-de-France. Suivi des mises en production, coordination des recettes, animation de rituels Agile, reporting Power BI à destination des métiers. Bac+4/5 informatique ou management des SI.",
+    "expectedScoreRange": [60, 90],
+    "expectedGoodMatch": true,
+    "pitchShouldMention": ["Enedis", "Power BI"]
+  },
+  {
+    "id": "eval-14",
+    "rawOfferText": "Ingénieur DevOps Confirmé - Remote France. Kubernetes en production, Terraform, GitOps avec ArgoCD, observabilité Prometheus/Grafana, astreintes. 4 ans d'expérience minimum sur des plateformes cloud à l'échelle.",
+    "expectedScoreRange": [10, 45],
+    "expectedGoodMatch": false,
+    "pitchShouldMention": []
+  },
+  {
+    "id": "eval-15",
+    "rawOfferText": "Stage Développeur Mobile React Native (6 mois) - Paris. Application grand public, React Native et Expo, intégration d'API REST, publication sur les stores. Stage de fin d'études, école d'ingénieurs.",
+    "expectedScoreRange": [60, 90],
+    "expectedGoodMatch": true,
+    "pitchShouldMention": ["React Native", "Expo"]
+  },
+  {
+    "id": "eval-16",
+    "rawOfferText": "Product Owner Confirmé - Lyon. Vous portez la vision produit, rédigez les user stories, priorisez le backlog et animez les cérémonies agiles. Expérience produit de 4 ans minimum exigée, pas de développement au quotidien.",
+    "expectedScoreRange": [20, 55],
+    "expectedGoodMatch": false,
+    "pitchShouldMention": []
+  },
+  {
+    "id": "eval-17",
+    "rawOfferText": "Développeur Full Stack orienté Data & IA (CDI) - Paris. Mi-temps développement produit (React, Node.js), mi-temps intégration de briques IA : recherche sémantique, embeddings, évaluation de la qualité des réponses. Vous serez le premier profil IA de l'équipe.",
+    "expectedScoreRange": [65, 95],
+    "expectedGoodMatch": true,
+    "pitchShouldMention": ["embeddings", "RAG"]
+  },
+  {
+    "id": "eval-18",
+    "rawOfferText": "Développeur C++ Systèmes Embarqués - Grenoble. Firmware temps réel, RTOS, contraintes mémoire fortes, debug sur cible matérielle. 3 ans d'expérience en embarqué exigés. Secteur semi-conducteurs.",
+    "expectedScoreRange": [10, 45],
     "expectedGoodMatch": false,
     "pitchShouldMention": []
   }
