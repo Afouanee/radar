@@ -8,6 +8,14 @@ export type AgentLogEntry = {
   durationMs: number;
   status: "ok" | "error" | "retried";
   detail?: string;
+  /**
+   * Consommation LLM du noeud. Optionnels : un noeud qui n'appelle pas le
+   * LLM n'en a pas, et les entrees deja stockees en base restent valides
+   * sans backfill.
+   */
+  promptTokens?: number;
+  completionTokens?: number;
+  costUsd?: number;
 };
 
 export type ScoreBreakdown = {

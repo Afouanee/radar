@@ -1,4 +1,5 @@
 import { pool } from "../db/pool.js";
+import { recordLlmCall } from "../db/llmCalls.js";
 import { embed, toPgVector } from "../mistral/client.js";
 
 export type OfferSearchResult = {
@@ -19,7 +20,9 @@ export type OfferSearchResult = {
  * de pgvector, qui utilise l'index HNSW cree sur offers.embedding).
  */
 export async function searchOffers(query: string, limit = 5): Promise<OfferSearchResult[]> {
-  const vector = await embed(query);
+  const embedStart = Date.now();
+  const { vector, usage } = await embed(query);
+  await recordLlmCall({ source: "search", usage, durationMs: Date.now() - embedStart });
 
   const result = await pool.query<OfferSearchResult>(
     `select id, title, company, location, stack, seniority, status,

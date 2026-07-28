@@ -1,7 +1,17 @@
 import type { MatchState, AgentLogEntry } from "../state.js";
 import { extractMetadata } from "../../offers/extractMetadata.js";
+import type { CallUsage } from "../../mistral/client.js";
 
 const NODE = "extractRequirements";
+
+/** Champs de cout ajoutes a une entree de log, quand un appel LLM a eu lieu. */
+function usageFields(usage: CallUsage) {
+  return {
+    promptTokens: usage.promptTokens,
+    completionTokens: usage.completionTokens,
+    costUsd: usage.costUsd,
+  };
+}
 
 /**
  * Noeud 1 : extrait les exigences structurees de l'offre (reutilise la
@@ -18,20 +28,27 @@ export async function extractRequirementsNode(
   const log: AgentLogEntry[] = [];
 
   try {
-    const requirements = await extractMetadata(state.rawOfferText);
-    log.push({ node: NODE, startedAt, durationMs: Date.now() - start, status: "ok" });
-    return { requirements, log };
+    const { metadata, usage } = await extractMetadata(state.rawOfferText);
+    log.push({
+      node: NODE,
+      startedAt,
+      durationMs: Date.now() - start,
+      status: "ok",
+      ...usageFields(usage),
+    });
+    return { requirements: metadata, log };
   } catch (firstError) {
     try {
-      const requirements = await extractMetadata(state.rawOfferText);
+      const { metadata, usage } = await extractMetadata(state.rawOfferText);
       log.push({
         node: NODE,
         startedAt,
         durationMs: Date.now() - start,
         status: "retried",
         detail: String(firstError),
+        ...usageFields(usage),
       });
-      return { requirements, log };
+      return { requirements: metadata, log };
     } catch (secondError) {
       log.push({
         node: NODE,

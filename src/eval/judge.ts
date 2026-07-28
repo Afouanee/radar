@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { mistral, AGENT_MODEL } from "../mistral/client.js";
+import { chatWithUsage, AGENT_MODEL } from "../mistral/client.js";
+import { recordLlmCall } from "../db/llmCalls.js";
 
 const TOOL_NAME = "judge_pitch";
 
@@ -28,7 +29,8 @@ export async function judgePitch(params: {
   offerText: string;
   profile: Record<string, unknown>;
 }): Promise<JudgeResult> {
-  const response = await mistral.chat.complete({
+  const start = Date.now();
+  const { response, usage } = await chatWithUsage({
     model: AGENT_MODEL,
     messages: [
       {
@@ -69,6 +71,10 @@ export async function judgePitch(params: {
     ],
     toolChoice: "any",
   });
+
+  // source "eval" : ce cout est reel mais ne doit pas etre compte comme du
+  // cout de recherche d'emploi dans le dashboard (voir les requetes /dashboard/cost).
+  await recordLlmCall({ source: "eval", usage, durationMs: Date.now() - start });
 
   const call = response.choices?.[0]?.message?.toolCalls?.[0];
   if (!call || call.function.name !== TOOL_NAME) {

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { mistral, AGENT_MODEL } from "../../mistral/client.js";
+import { chatWithUsage, AGENT_MODEL } from "../../mistral/client.js";
 import type { MatchState, AgentLogEntry, ScoreBreakdown } from "../state.js";
 
 const NODE = "scoreMatch";
@@ -23,7 +23,7 @@ export async function scoreMatchNode(state: MatchState): Promise<Partial<MatchSt
   const startedAt = new Date().toISOString();
   const start = Date.now();
 
-  const response = await mistral.chat.complete({
+  const { response, usage } = await chatWithUsage({
     model: AGENT_MODEL,
     messages: [
       {
@@ -96,7 +96,15 @@ export async function scoreMatchNode(state: MatchState): Promise<Partial<MatchSt
     : Math.round((breakdown.seniority + breakdown.location) / 2);
 
   const log: AgentLogEntry[] = [
-    { node: NODE, startedAt, durationMs: Date.now() - start, status: "ok" },
+    {
+      node: NODE,
+      startedAt,
+      durationMs: Date.now() - start,
+      status: "ok",
+      promptTokens: usage.promptTokens,
+      completionTokens: usage.completionTokens,
+      costUsd: usage.costUsd,
+    },
   ];
 
   return { score, scoreBreakdown: breakdown, log };
