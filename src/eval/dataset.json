@@ -1,0 +1,44 @@
+[
+  {
+    "id": "eval-01",
+    "rawOfferText": "Développeur Full Stack IA (CDI) - Paris. Nous cherchons un développeur pour construire des assistants LLM en production : RAG, streaming, intégration Mistral/OpenAI. Stack : TypeScript, Next.js, Node.js, PostgreSQL. Profil junior/débutant accepté si projets concrets.",
+    "expectedScoreRange": [70, 95],
+    "expectedGoodMatch": true,
+    "pitchShouldMention": ["chatbot", "RAG", "Mistral"]
+  },
+  {
+    "id": "eval-02",
+    "rawOfferText": "Ingénieur Machine Learning Senior (5+ ans) - Lyon. Fine-tuning de modèles de langage, MLOps, Kubernetes, entraînement distribué sur GPU. PhD apprécié.",
+    "expectedScoreRange": [0, 30],
+    "expectedGoodMatch": false,
+    "pitchShouldMention": []
+  },
+  {
+    "id": "eval-03",
+    "rawOfferText": "Alternance Développeur Web Full Stack - Paris. React, Node.js, PostgreSQL. Rejoignez une startup SaaS B2B en pleine croissance. Niveau bac+4/5, alternance 12-24 mois.",
+    "expectedScoreRange": [65, 90],
+    "expectedGoodMatch": true,
+    "pitchShouldMention": ["Nooza", "SaaS"]
+  },
+  {
+    "id": "eval-04",
+    "rawOfferText": "Développeur Backend Java Senior - Toulouse. Spring Boot, microservices, 8 ans d'expérience minimum en environnement bancaire. CDI uniquement, pas de remote.",
+    "expectedScoreRange": [10, 35],
+    "expectedGoodMatch": false,
+    "pitchShouldMention": []
+  },
+  {
+    "id": "eval-05",
+    "rawOfferText": "Stage - Assistant Chef de Projet SI (6 mois) - Environnement Agile SAFe, pilotage de mises en production, coordination avec des équipes techniques et métier. Secteur énergie.",
+    "expectedScoreRange": [55, 85],
+    "expectedGoodMatch": true,
+    "pitchShouldMention": ["Enedis", "SAFe"]
+  },
+  {
+    "id": "eval-06",
+    "rawOfferText": "Data Engineer Confirmé - Marseille. Pipelines Spark/Airflow à grande échelle, Snowflake, 4 ans d'XP en data engineering pur, pas de front-end.",
+    "expectedScoreRange": [15, 40],
+    "expectedGoodMatch": false,
+    "pitchShouldMention": []
+  }
+]

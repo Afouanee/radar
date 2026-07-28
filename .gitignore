@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+web/.next/
+web/node_modules/
+src/eval/results/*.json
+!src/eval/results/.gitkeep
