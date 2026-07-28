@@ -1,4 +1,5 @@
 import { pool } from "../db/pool.js";
+import { recordLlmCall } from "../db/llmCalls.js";
 import { embed, toPgVector } from "../mistral/client.js";
 import { extractMetadata, type OfferMetadata } from "./extractMetadata.js";
 
@@ -14,8 +15,13 @@ export type IngestedOffer = OfferMetadata & { id: string; createdAt: string };
  * pour la recherche par similarite.
  */
 export async function ingestOffer(rawText: string): Promise<IngestedOffer> {
-  const metadata = await extractMetadata(rawText);
-  const vector = await embed(rawText);
+  const extractStart = Date.now();
+  const { metadata, usage: extractUsage } = await extractMetadata(rawText);
+  const extractMs = Date.now() - extractStart;
+
+  const embedStart = Date.now();
+  const { vector, usage: embedUsage } = await embed(rawText);
+  const embedMs = Date.now() - embedStart;
 
   const result = await pool.query<{ id: string; created_at: string }>(
     `insert into offers (raw_text, title, company, location, stack, seniority, embedding)
@@ -36,6 +42,11 @@ export async function ingestOffer(rawText: string): Promise<IngestedOffer> {
   if (!row) {
     throw new Error("Insertion de l'offre echouee : aucune ligne retournee");
   }
+
+  // Enregistre apres l'insert : on a besoin de l'offer_id pour rattacher le
+  // cout a l'offre.
+  await recordLlmCall({ source: "ingest", usage: extractUsage, durationMs: extractMs, offerId: row.id });
+  await recordLlmCall({ source: "ingest", usage: embedUsage, durationMs: embedMs, offerId: row.id });
 
   return { ...metadata, id: row.id, createdAt: row.created_at };
 }

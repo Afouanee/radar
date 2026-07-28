@@ -1,4 +1,4 @@
-import { mistral, AGENT_MODEL } from "../../mistral/client.js";
+import { chatWithUsage, AGENT_MODEL } from "../../mistral/client.js";
 import type { MatchState, AgentLogEntry } from "../state.js";
 
 const NODE = "draftPitch";
@@ -13,7 +13,7 @@ export async function draftPitchNode(state: MatchState): Promise<Partial<MatchSt
   const startedAt = new Date().toISOString();
   const start = Date.now();
 
-  const response = await mistral.chat.complete({
+  const { response, usage } = await chatWithUsage({
     model: AGENT_MODEL,
     messages: [
       {
@@ -40,7 +40,15 @@ export async function draftPitchNode(state: MatchState): Promise<Partial<MatchSt
   const pitchText = typeof pitch === "string" ? pitch : Array.isArray(pitch) ? "" : "";
 
   const log: AgentLogEntry[] = [
-    { node: NODE, startedAt, durationMs: Date.now() - start, status: "ok" },
+    {
+      node: NODE,
+      startedAt,
+      durationMs: Date.now() - start,
+      status: "ok",
+      promptTokens: usage.promptTokens,
+      completionTokens: usage.completionTokens,
+      costUsd: usage.costUsd,
+    },
   ];
 
   return { pitch: pitchText, log };

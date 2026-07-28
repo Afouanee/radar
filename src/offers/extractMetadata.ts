@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { mistral, AGENT_MODEL } from "../mistral/client.js";
+import { chatWithUsage, AGENT_MODEL, type CallUsage } from "../mistral/client.js";
 
 /**
  * Metadonnees structurees extraites d'une offre brute, via function calling
@@ -20,8 +20,10 @@ export type OfferMetadata = z.infer<typeof OfferMetadataSchema>;
 
 const TOOL_NAME = "extract_offer_metadata";
 
-export async function extractMetadata(rawText: string): Promise<OfferMetadata> {
-  const response = await mistral.chat.complete({
+export type ExtractMetadataResult = { metadata: OfferMetadata; usage: CallUsage };
+
+export async function extractMetadata(rawText: string): Promise<ExtractMetadataResult> {
+  const { response, usage } = await chatWithUsage({
     model: AGENT_MODEL,
     messages: [
       {
@@ -70,5 +72,5 @@ export async function extractMetadata(rawText: string): Promise<OfferMetadata> {
       ? JSON.parse(call.function.arguments)
       : call.function.arguments;
 
-  return OfferMetadataSchema.parse(args);
+  return { metadata: OfferMetadataSchema.parse(args), usage };
 }

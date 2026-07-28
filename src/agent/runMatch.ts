@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { pool } from "../db/pool.js";
+import { recordLlmCall } from "../db/llmCalls.js";
+import { AGENT_MODEL } from "../mistral/client.js";
 import { buildMatchGraph } from "./graph.js";
 import type { MatchState } from "./state.js";
 
@@ -69,6 +71,26 @@ export async function runMatch(offerId: string): Promise<RunMatchResult> {
 
   const row = inserted.rows[0];
   if (!row) throw new Error("Insertion du match echouee");
+
+  // Une ligne llm_calls par noeud ayant reellement appele le LLM (un noeud
+  // sans costUsd n'en a pas fait, ex: extraction en echec total).
+  for (const entry of finalState.log) {
+    if (entry.costUsd === undefined) continue;
+    await recordLlmCall({
+      source: "match",
+      node: entry.node,
+      usage: {
+        model: AGENT_MODEL,
+        promptTokens: entry.promptTokens ?? 0,
+        completionTokens: entry.completionTokens ?? 0,
+        costUsd: entry.costUsd,
+      },
+      durationMs: entry.durationMs,
+      status: entry.status === "error" ? "error" : "ok",
+      offerId,
+      matchId: row.id,
+    });
+  }
 
   return { ...finalState, matchId: row.id };
 }
