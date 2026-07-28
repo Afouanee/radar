@@ -1,0 +1,111 @@
+{
+  "name": "Afouane MOUHAMAD",
+  "title": "Développeur Full Stack Junior - IA, Automatisation, Produits Web",
+  "location": "Paris, Île-de-France",
+  "availableFrom": "2026-09",
+  "seniority": "junior",
+  "contractTypesSought": ["CDI", "stage", "alternance"],
+  "coreStack": [
+    "TypeScript", "React", "Next.js", "Node.js", "Python", "PostgreSQL", "Docker", "LLM", "RAG"
+  ],
+  "skills": {
+    "languages": ["TypeScript", "JavaScript", "Python", "Java", "C", "C++", "C#", "SQL", "Shell"],
+    "aiAndData": [
+      "LLM", "RAG", "Mistral", "Anthropic", "agents IA", "streaming SSE",
+      "TensorFlow", "Keras", "Scikit-learn", "OpenCV", "Pandas", "CNN",
+      "Neo4j", "Cypher", "Graph Data Science", "Chart.js"
+    ],
+    "frontend": ["React", "Next.js", "React Native", "Expo", "Vue.js", "Angular", "Preact", "Vite", "Tailwind CSS", "TanStack Query", "Motion"],
+    "backend": ["Node.js", "Express", "Flask", "Spring Boot", "API REST", "webhooks", "JWT", "OTP", "TypeORM", "Prisma", "Supabase", "Firebase"],
+    "architectureAndData": ["PostgreSQL", "Neon", "MySQL", "SQLite", "Clean Architecture", "hexagonale", "CQRS", "event sourcing", "Nx", "multi-tenant"],
+    "tools": ["Docker", "Kubernetes (notions)", "Git", "GitHub", "Linux", "Vercel", "Render", "Jira", "Postman", "Jenkins", "Power BI", "Wireshark", "n8n", "Claude Code"],
+    "xrAnd3d": ["Unity", "OpenGL", "GLSL", "Meta Quest", "VR"]
+  },
+  "experiences": [
+    {
+      "company": "Café Crème",
+      "role": "Stagiaire Développeur Full Stack - IA & Automatisation",
+      "start": "2026-05",
+      "end": "2026-07",
+      "contractType": "stage",
+      "highlights": [
+        "Chatbot IA multi-tenant embarquable en production (~23 Ko gzip) : Web Component, Shadow DOM, Mistral, streaming SSE",
+        "Assistant RAG interne sur 1588 appels commerciaux transcrits (recherche plein texte PostgreSQL)",
+        "Automatisation de briefs commerciaux : webhook Cal.com, agrégation CRM/data warehouse, synthèse LLM",
+        "Dashboard de pilotage sur-mesure (Node.js/Chart.js) : adoption, conversion, coût, latence p50/p95",
+        "Plateforme Clean Architecture / hexagonale / CQRS (Nx monorepo, TypeORM, PostgreSQL)",
+        "Back-office Next.js/TanStack Query, app mobile React Native/Expo",
+        "Migration d'un portail Webflow vers Next.js sans rupture de session",
+        "Milo : plateforme e-learning IA pour enfants 6-16 ans, 19 modules, 4 chapitres"
+      ]
+    },
+    {
+      "company": "Enedis",
+      "role": "Apprenti Appui au pilotage SI - Pôle ICAM",
+      "start": "2024-09",
+      "end": "2026-09",
+      "contractType": "alternance",
+      "highlights": [
+        "Appui au responsable de l'environnement SI d'homologation (fournisseurs d'électricité, acteurs de marché)",
+        "Pilotage des mises en production et stratégies de recette, environnement Agile SAFe",
+        "MCO d'échanges inter-SI : certificats, API, incidents",
+        "Automatisation Python, tableaux de bord Power BI, Jenkins"
+      ]
+    },
+    {
+      "company": "Realisium",
+      "role": "Apprenti Assistant Chef de Projet Informatique",
+      "start": "2023-09",
+      "end": "2024-08",
+      "contractType": "alternance",
+      "highlights": ["Déploiement de progiciels, administration OVH, site PHP/MySQL"]
+    },
+    {
+      "company": "Siemens SAS",
+      "role": "Apprenti Technicien Systèmes de Sécurité Incendie",
+      "start": "2022-09",
+      "end": "2023-08",
+      "contractType": "alternance",
+      "highlights": ["Maintenance préventive SDI/CMSI, dépannage terrain"]
+    }
+  ],
+  "education": [
+    {
+      "school": "ESIEE Paris",
+      "degree": "Diplôme d'Ingénieur en Informatique et Applications",
+      "specialization": "Ingénierie 3D et Technologies des Médias",
+      "start": "2023-09",
+      "end": "2026-09"
+    },
+    {
+      "school": "IUT de Créteil-Vitry, UPEC",
+      "degree": "BUT GEII",
+      "specialization": "Électronique et Systèmes Embarqués",
+      "start": "2021-09",
+      "end": "2023-09"
+    }
+  ],
+  "projects": [
+    { "name": "Nooza", "summary": "SaaS en ligne : commandes Instagram pour artisans", "stack": ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Prisma", "Stripe", "PWA"] },
+    { "name": "Milo", "summary": "Plateforme EdTech IA 6-16 ans, 19 modules interactifs", "stack": ["React", "TypeScript", "Vite", "Web Speech API"] },
+    { "name": "Gate", "summary": "Arbres généalogiques collaboratifs, graphe React Flow", "stack": ["Next.js 14", "Prisma", "NextAuth", "Stripe", "i18n"] },
+    { "name": "Emotional AI", "summary": "Analyse d'entretiens vidéo, détection d'émotions temps réel", "stack": ["Python", "TensorFlow", "OpenCV", "FastAPI", "React"] }
+  ],
+  "certifications": [
+    "Neo4j Certified Professional (01/2026)",
+    "Neo4j Graph Data Science (01/2026)",
+    "Using Neo4j with Python (01/2026)",
+    "TOEIC 855",
+    "Certificat Voltaire 576"
+  ],
+  "languages": [
+    { "language": "Français", "level": "langue maternelle" },
+    { "language": "Anglais", "level": "B2, TOEIC 855" },
+    { "language": "Tamoul", "level": "langue maternelle" }
+  ],
+  "_meta": {
+    "sourceOfTruth": "afouanee-portfolio/public/documents/CV_MOUHAMAD_ATS_FR.pdf",
+    "lastSyncedWithCv": "2026-07-28",
+    "syncRule": "Ne jamais ajouter une competence/experience ici sans qu'elle soit d'abord sur le CV reel. Ce fichier suit le CV, jamais l'inverse."
+  }
+}
