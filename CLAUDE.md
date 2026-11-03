@@ -101,6 +101,17 @@ Chantier restant, par ordre d'intérêt :
    faire par réflexe.
 3. Fiche projet dans le portfolio une fois la calibration stabilisée.
 
+## Reprise sur nouveau PC (Mac, octobre 2026)
+
+Le projet vient d'un PC Windows. Sur Mac :
+
+1. `brew install node` (Node 22+)
+2. Cloner le repo (pas encore de remote Git — récupérer depuis Google Drive ou le coffre)
+3. `npm install`
+4. `cp .env.example .env` — renseigner `MISTRAL_API_KEY` et `DATABASE_URL` (Supabase)
+5. `psql "$DATABASE_URL" -f db/schema.sql` pour recréer les tables + extension pgvector
+6. `npm run dev` (API) puis dans `web/` : `npm install && npm run dev`
+
 ## Règles de scope (pour ne pas dériver)
 
 - Pas de scraping automatique d'offres au départ : ingestion manuelle

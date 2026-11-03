@@ -7,3 +7,10 @@ web/.next/
 web/node_modules/
 src/eval/results/*.json
 !src/eval/results/.gitkeep
+
+# Terraform
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/terraform.tfvars
+infra/localstack-data/

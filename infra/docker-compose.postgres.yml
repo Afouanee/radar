@@ -1,0 +1,17 @@
+# Postgres réel (avec pgvector), séparé de LocalStack : LocalStack Community
+# accepte les appels Terraform pour RDS (plan/apply fonctionnent) mais ne
+# fait tourner aucune vraie base derrière - un vrai RDS simulé exige
+# LocalStack Pro. Ce compose sert donc à vérifier le comportement réel du
+# schéma et de l'API (le "quoi"), pendant que infra/*.tf apprend le "comment
+# on provisionne" côté AWS.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "5433:5432" # 5433 pour ne pas entrer en conflit avec un Postgres local existant
+    environment:
+      - POSTGRES_DB=radar
+      - POSTGRES_USER=radar_admin
+      - POSTGRES_PASSWORD=radar_local_dev
+    volumes:
+      - "./postgres-data:/var/lib/postgresql/data"

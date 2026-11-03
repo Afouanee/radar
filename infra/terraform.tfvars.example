@@ -1,0 +1,5 @@
+# Copier en terraform.tfvars et remplir. Ne jamais committer terraform.tfvars
+# (déjà dans .gitignore).
+
+db_password      = "change-me-16-caracteres-min"
+mistral_api_key  = "<votre-cle-mistral-perso>"

@@ -1,0 +1,12 @@
+services:
+  localstack:
+    image: localstack/localstack:3.8
+    ports:
+      - "4566:4566" # port unique : tous les services AWS simulés (RDS, ECS, ECR...) passent par là
+    environment:
+      - SERVICES=rds,ecs,ecr,secretsmanager,logs,iam,ec2
+      - DEBUG=1
+      - PERSISTENCE=1 # garde l'état entre deux redémarrages du conteneur
+    volumes:
+      - "./localstack-data:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock" # LocalStack lance de vrais conteneurs pour simuler ECS
