@@ -121,3 +121,10 @@ Le projet vient d'un PC Windows. Sur Mac :
 - Le profil (`profile.json`) doit rester synchronisé à la main avec le CV
   réel — jamais de compétence inventée dedans, même si ça améliore le
   score de matching. L'intérêt du projet est de rester honnête.
+
+## Reprise Claude Code (10/12/2026)
+
+Règles communes : `~/projets/CLAUDE.md`. Dépôt public : n'y mettre aucune information privée.
+
+- **Commandes** : `npm install`, `npm run dev` (API), `cd web && npm install && npm run dev` (dashboard), `npm run ingest`, `npm run search`, `npm run match`, `npm run eval`, `npm run mcp`, `npm run check`.
+- **Piste** : Radar peut servir de support pour monter en compétence sur le cloud (déploiement, infra Terraform déjà présente dans `infra/`).
